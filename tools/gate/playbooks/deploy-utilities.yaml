@@ -166,10 +166,6 @@
             cron_job_mariadb_backup: true
             secret_backup_restore: true
             pvc_backup: true
-          volume:
-            enabled: false
-            use_local_path_for_single_pod_cluster:
-              enabled: true
 
     - name: Deploy MariaDB
       include_role:
