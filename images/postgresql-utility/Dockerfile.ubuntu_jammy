@@ -33,11 +33,11 @@ RUN set -xe \
          postgresql-client-17 \
          postgresql-common \
          python3.10 \
-         python3-pip \
+         python3 \
          python3-netifaces \
          orphan-sysvinit-scripts \
-    && curl -s https://bootstrap.pypa.io/get-pip.py | python3 \
-    && pip3 install --no-cache-dir \
+    && curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3 \
+    && python3 -m pip install --no-cache-dir \
          munch \
          simplejson \
          urllib3==2.5.0 \
@@ -48,6 +48,7 @@ RUN set -xe \
        | tar -zC /usr/bin --strip-components=3 --wildcards -x "*/*/*/kubectl" \
     && curl -o /tmp/rclone.deb https://downloads.rclone.org/rclone-current-linux-amd64.deb \
     && apt-get install -y --no-install-recommends /tmp/rclone.deb \
+    && apt-get purge --autoremove -y gnupg \
     && rm -rf \
          /tmp/* \
          /var/cache/debconf/* \

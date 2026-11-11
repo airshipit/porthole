@@ -21,7 +21,6 @@ RUN set -xe \
          ca-certificates \
          openvswitch-switch \
          curl \
-         gnupg \
          hexedit \
          iperf \
          iproute2 \
@@ -34,10 +33,10 @@ RUN set -xe \
          sudo \
          xz-utils \
          python3.10 \
-         python3-pip \
+         python3 \
          orphan-sysvinit-scripts \
-    && curl -s https://bootstrap.pypa.io/get-pip.py | python3 \
-    && pip3 install --no-cache-dir \
+    && curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3 \
+    && python3 -m pip install --no-cache-dir \
          oslo.rootwrap==7.5.1 \
     && curl --silent -L https://dl.k8s.io/v${KUBE_VERSION}/kubernetes-client-linux-amd64.tar.gz \
        | tar -zC /usr/bin --strip-components=3 --wildcards -x "*/*/*/kubectl" \

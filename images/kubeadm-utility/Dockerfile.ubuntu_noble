@@ -19,14 +19,13 @@ RUN set -xe \
          ca-certificates \
          curl \
          gettext-base \
-         gnupg \
          jq \
          moreutils \
          rsync \
          sudo \
          xz-utils \
          python3.12 \
-         python3-pip \
+         python3 \
     && curl --silent -L --remote-name-all --output-dir /usr/bin \
          https://dl.k8s.io/v${KUBE_VERSION}/bin/linux/amd64/{kubeadm,kubelet,kubectl} \
     && chmod +x /usr/bin/kubeadm /usr/bin/kubectl /usr/bin/kubelet \

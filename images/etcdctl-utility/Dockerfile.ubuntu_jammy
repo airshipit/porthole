@@ -26,17 +26,16 @@ RUN set -xe \
          jq \
          locales \
          ca-certificates \
-         gnupg \
          bash \
          moreutils \
          sudo \
          rsyslog \
          python3.10 \
-         python3-pip \
+         python3 \
          python3-netifaces \
          orphan-sysvinit-scripts \
-    && curl -s https://bootstrap.pypa.io/get-pip.py | python3 \
-    && pip3 install --no-cache-dir \
+    && curl -fsSL https://bootstrap.pypa.io/get-pip.py | python3 \
+    && python3 -m pip install --no-cache-dir \
          munch \
          simplejson \
          urllib3==2.5.0 \

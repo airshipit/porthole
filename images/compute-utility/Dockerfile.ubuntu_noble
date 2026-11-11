@@ -22,7 +22,6 @@ RUN set -xe \
          ca-certificates \
          openvswitch-switch \
          curl \
-         gnupg \
          hexedit \
          iperf \
          iproute2 \
@@ -35,7 +34,6 @@ RUN set -xe \
          sudo \
          xz-utils \
          python3.12 \
-         python3-pip \
          python3-venv \
          orphan-sysvinit-scripts \
     && python3 -m venv ${VENV} \

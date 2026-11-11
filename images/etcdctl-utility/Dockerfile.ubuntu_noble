@@ -27,13 +27,11 @@ RUN set -xe \
          jq \
          locales \
          ca-certificates \
-         gnupg \
          bash \
          moreutils \
          sudo \
          rsyslog \
          python3.12 \
-         python3-pip \
          python3-venv \
          python3-netifaces \
          orphan-sysvinit-scripts \
