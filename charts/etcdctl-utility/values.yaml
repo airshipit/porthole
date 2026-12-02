@@ -21,7 +21,6 @@ images:
   pull_policy: IfNotPresent
   tags:
     etcdctl_utility: 'quay.io/airshipit/porthole-etcdctl-utility:latest-ubuntu_jammy'
-    image_repo_sync: docker.io/docker:18.09.02
   pull_policy: "IfNotPresent"
   local_registry:
     active: false
@@ -98,13 +97,6 @@ pod:
         requests:
           memory: "128Mi"
           cpu: "500m"
-      image_repo_sync:
-        requests:
-          memory: "128Mi"
-          cpu: "100m"
-        limits:
-          memory: "1024Mi"
-          cpu: "2000m"
       etcd_ondemand:
         requests:
           memory: "128Mi"
@@ -170,19 +162,7 @@ conf:
     always_log_user: true
 
 dependencies:
-  dynamic:
-    common:
-      local_image_registry:
-        jobs:
-          - etcdctl-utility-image-repo-sync
-        services:
-          - endpoint: node
-            service: local_image_registry
   static:
-    image_repo_sync:
-      services:
-        - endpoint: internal
-          service: local_image_registry
     etcdctl_utility:
       services:
         - endpoint: internal
@@ -193,18 +173,6 @@ bootstrap:
 
 endpoints:
   cluster_domain_suffix: cluster.local
-  local_image_registry:
-    name: docker-registry
-    namespace: docker-registry
-    hosts:
-      default: localhost
-      internal: docker-registry
-      node: localhost
-    host_fqdn_override:
-      default: null
-    port:
-      registry:
-        node: 5000
   etcd:
     auth:
       client:
@@ -241,5 +209,4 @@ manifests:
   configmap_etc_client: true
   configmap_etc_sudoers: true
   deployment_etcdctl_utility: true
-  job_image_repo_sync: false
   secret_certificates: false

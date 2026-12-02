@@ -18,7 +18,6 @@
 images:
   tags:
     calicoctl_utility: 'quay.io/airshipit/porthole-calicoctl-utility:latest-ubuntu_jammy'
-    image_repo_sync: docker.io/docker:18.09.02
   pull_policy: IfNotPresent
   local_registry:
     active: false
@@ -38,14 +37,6 @@ pod:
           readOnlyRootFilesystem: false
   resources:
     enabled: true
-    jobs:
-      image_repo_sync:
-        requests:
-          memory: "128Mi"
-          cpu: "100m"
-        limits:
-          memory: "1024Mi"
-          cpu: "2000m"
     utility:
       requests:
         memory: "100Mi"
@@ -68,19 +59,7 @@ labels:
     node_selector_value: enabled
 
 dependencies:
-  dynamic:
-    common:
-      local_image_registry:
-        jobs:
-          - calicoctl-utility-image-repo-sync
-        services:
-          - endpoint: node
-            service: local_image_registry
   static:
-    image_repo_sync:
-      services:
-        - endpoint: internal
-          service: local_image_registry
     calicoctl_utility:
       services:
         - endpoint: internal
@@ -92,18 +71,6 @@ datastore: kubernetes
 
 endpoints:
   cluster_domain_suffix: cluster.local
-  local_image_registry:
-    name: docker-registry
-    namespace: docker-registry
-    hosts:
-      default: localhost
-      internal: docker-registry
-      node: localhost
-    host_fqdn_override:
-      default: null
-    port:
-      registry:
-        node: 5000
   etcd:
     auth:
       client:
@@ -234,5 +201,4 @@ manifests:
   configmap_bin: true
   configmap_etc_client: true
   deployment_calicoctl_utility: true
-  job_image_repo_sync: false
   secret_certificates: false
