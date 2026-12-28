@@ -11,7 +11,7 @@ LABEL org.opencontainers.image.authors='airship-discuss@lists.airshipit.org, irc
 # Tentacle 20.2.4
 ARG CEPH_RELEASE=tentacle
 ARG CEPH_RELEASE_TAG=20.2.4-1jammy
-ARG KUBE_VERSION=1.37.0
+ARG KUBE_VERSION=1.38.0
 
 ARG CEPH_REPO=https://mirror.mirantis.com/acicd/ceph-${CEPH_RELEASE}/
 ARG CEPH_KEY=https://mirror.mirantis.com/acicd/ceph-${CEPH_RELEASE}/release.asc
